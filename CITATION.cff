@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use CostCert, its Pure-Init Lean 4.37.0 proofs, or golden verification vectors, please cite this release."
+title: "CostCert: Proof-Carrying WCET, Overshoot-Safe Farkas/Degree-2/2-Phase/Halving Cost Bounds & CoreFi Real-Time Pipeline Certifier"
+version: "1.0.0"
+date-released: "2026-12-16"
+type: software
+license:
+  - MIT
+  - CC0-1.0
+repository-code: "https://github.com/inSeas0n/costcert-frontier"
+url: "https://jordanendres.com"
+authors:
+  - family-names: "Endres"
+    given-names: "Jordan D."
+    email: "jdendres93@gmail.com"
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+keywords:
+  - "WCET"
+  - "cost analysis"
+  - "Farkas lemma"
+  - "logarithmic potential"
+  - "CoreFi"
+  - "Lean 4"
+  - "Z3"
+  - "AVX-512"
+  - "formal verification"
+abstract: >-
+  CostCert unifies tropical (max,+) cost logic, overshoot-safe scaled affine Farkas
+  potentials, degree-2 lifted bilinear triangular potentials, 2-phase lexicographic
+  potentials, pure-integer multiplicative-halving logarithmic certificates, fixed-width
+  BitVec NO_WRAP bridges, CFGKAT early-exit absorption, CoreFi acyclic drop-on-full
+  pipeline WCET, incremental DRed call-graph re-certification, and real-time effect
+  purity under a 5-module Pure-Init Lean 4.37.0 proof tower verified 4-way bit-for-bit
+  against a zero-dependency C++20/AVX-512F 128-bit overflow-checked DLL, Pure-Python
+  mirror, and live instrumented execution.

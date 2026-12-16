@@ -1,0 +1,207 @@
+{
+  "schema": "costcert.golden_vectors.v1",
+  "lean_version": "4.37.0",
+  "vector_count": 20,
+  "vectors": [
+    {
+      "id": "GV-01-farkas-linear-ok",
+      "category": "farkas_linear",
+      "description": "Valid pure-integer Farkas linear certificate (2x + 3y <= 35)",
+      "lean_accept": true,
+      "lean_computed_bound": 35,
+      "effects": {"has_heap_alloc": false, "has_throw": false, "has_indirect_call": false, "has_unbounded_recursion": false},
+      "policy": {"require_zero_alloc": true, "require_no_throw": true, "require_no_indirect_call": true, "require_no_unbounded_recursion": true},
+      "payload": {"kind": "farkas_linear", "rows": [[1, 0], [0, 1], [-1, 0]], "rhs": [10, 5, 0], "multipliers": [2, 3, 0], "objective": [2, 3], "bound": 35}
+    },
+    {
+      "id": "GV-02-farkas-neg-lam-bug1a",
+      "category": "farkas_linear",
+      "description": "BUG1a/ATK-01: Negative Farkas multiplier lam=-1 must be rejected",
+      "lean_accept": false,
+      "lean_computed_bound": 0,
+      "effects": {"has_heap_alloc": false, "has_throw": false, "has_indirect_call": false, "has_unbounded_recursion": false},
+      "policy": {"require_zero_alloc": true, "require_no_throw": true, "require_no_indirect_call": true, "require_no_unbounded_recursion": true},
+      "payload": {"kind": "farkas_linear", "rows": [[1]], "rhs": [0], "multipliers": [-1], "objective": [-1], "bound": 0}
+    },
+    {
+      "id": "GV-03-farkas-equality-mismatch",
+      "category": "farkas_linear",
+      "description": "Farkas A^T lam != objective mismatch must be rejected",
+      "lean_accept": false,
+      "lean_computed_bound": 15,
+      "effects": {"has_heap_alloc": false, "has_throw": false, "has_indirect_call": false, "has_unbounded_recursion": false},
+      "policy": {"require_zero_alloc": true, "require_no_throw": true, "require_no_indirect_call": true, "require_no_unbounded_recursion": true},
+      "payload": {"kind": "farkas_linear", "rows": [[1, 0], [0, 1]], "rhs": [10, 5], "multipliers": [1, 1], "objective": [2, 1], "bound": 15}
+    },
+    {
+      "id": "GV-04-overshoot-stride-exact-cc1",
+      "category": "overshoot_affine",
+      "description": "CC1: Strided loop i0=0, n=7, k=3 exact ceiling bound = 3",
+      "lean_accept": true,
+      "lean_computed_bound": 3,
+      "effects": {"has_heap_alloc": false, "has_throw": false, "has_indirect_call": false, "has_unbounded_recursion": false},
+      "policy": {"require_zero_alloc": true, "require_no_throw": true, "require_no_indirect_call": true, "require_no_unbounded_recursion": true},
+      "payload": {"kind": "overshoot_affine", "i0": 0, "n": 7, "stride": 3, "step_cost": 1, "bitwidth": 32, "is_signed": false, "early_break_possible": false, "break_potential": 0, "break_exit_cost": 0, "claimed_bound": 3}
+    },
+    {
+      "id": "GV-05-overshoot-naive-floor-bug1b",
+      "category": "overshoot_affine",
+      "description": "BUG1b/ATK-02: Naive floor bound 2 < 3 for i0=0, n=7, k=3 rejected",
+      "lean_accept": false,
+      "lean_computed_bound": 3,
+      "effects": {"has_heap_alloc": false, "has_throw": false, "has_indirect_call": false, "has_unbounded_recursion": false},
+      "policy": {"require_zero_alloc": true, "require_no_throw": true, "require_no_indirect_call": true, "require_no_unbounded_recursion": true},
+      "payload": {"kind": "overshoot_affine", "i0": 0, "n": 7, "stride": 3, "step_cost": 1, "bitwidth": 32, "is_signed": false, "early_break_possible": false, "break_potential": 0, "break_exit_cost": 0, "claimed_bound": 2}
+    },
+    {
+      "id": "GV-06-overshoot-u32-nowrap-ok",
+      "category": "overshoot_affine",
+      "description": "CC4a: uint32 loop i0=10, n=1000, k=7, stepCost=3 under NO_WRAP",
+      "lean_accept": true,
+      "lean_computed_bound": 426,
+      "effects": {"has_heap_alloc": false, "has_throw": false, "has_indirect_call": false, "has_unbounded_recursion": false},
+      "policy": {"require_zero_alloc": true, "require_no_throw": true, "require_no_indirect_call": true, "require_no_unbounded_recursion": true},
+      "payload": {"kind": "overshoot_affine", "i0": 10, "n": 1000, "stride": 7, "step_cost": 3, "bitwidth": 32, "is_signed": false, "early_break_possible": false, "break_potential": 0, "break_exit_cost": 0, "claimed_bound": 426}
+    },
+    {
+      "id": "GV-07-overshoot-u32-wrap-bug4",
+      "category": "overshoot_affine",
+      "description": "BUG4/ATK-05: uint32 wraparound n=4294967294, k=3 violates NO_WRAP",
+      "lean_accept": false,
+      "lean_computed_bound": 1431655765,
+      "effects": {"has_heap_alloc": false, "has_throw": false, "has_indirect_call": false, "has_unbounded_recursion": false},
+      "policy": {"require_zero_alloc": true, "require_no_throw": true, "require_no_indirect_call": true, "require_no_unbounded_recursion": true},
+      "payload": {"kind": "overshoot_affine", "i0": 0, "n": 4294967294, "stride": 3, "step_cost": 1, "bitwidth": 32, "is_signed": false, "early_break_possible": false, "break_potential": 0, "break_exit_cost": 0, "claimed_bound": 1431655765}
+    },
+    {
+      "id": "GV-08-overshoot-i32-overflow-atk06",
+      "category": "overshoot_affine",
+      "description": "ATK-06: Signed int32 overflow n=2147483647, k=1 violates signed NO_WRAP",
+      "lean_accept": false,
+      "lean_computed_bound": 2147483647,
+      "effects": {"has_heap_alloc": false, "has_throw": false, "has_indirect_call": false, "has_unbounded_recursion": false},
+      "policy": {"require_zero_alloc": true, "require_no_throw": true, "require_no_indirect_call": true, "require_no_unbounded_recursion": true},
+      "payload": {"kind": "overshoot_affine", "i0": 0, "n": 2147483647, "stride": 1, "step_cost": 1, "bitwidth": 32, "is_signed": true, "early_break_possible": false, "break_potential": 0, "break_exit_cost": 0, "claimed_bound": 2147483647}
+    },
+    {
+      "id": "GV-09-cfgkat-early-break-ok-cc4b",
+      "category": "overshoot_affine",
+      "description": "CC4b: Valid CFGKAT early break with non-negative breakPotential=10",
+      "lean_accept": true,
+      "lean_computed_bound": 55,
+      "effects": {"has_heap_alloc": false, "has_throw": false, "has_indirect_call": false, "has_unbounded_recursion": false},
+      "policy": {"require_zero_alloc": true, "require_no_throw": true, "require_no_indirect_call": true, "require_no_unbounded_recursion": true},
+      "payload": {"kind": "overshoot_affine", "i0": 0, "n": 100, "stride": 4, "step_cost": 2, "bitwidth": 64, "is_signed": false, "early_break_possible": true, "break_potential": 10, "break_exit_cost": 5, "claimed_bound": 55}
+    },
+    {
+      "id": "GV-10-cfgkat-neg-break-atk10",
+      "category": "overshoot_affine",
+      "description": "ATK-10: CFGKAT early break with negative breakPotential=-3 rejected",
+      "lean_accept": false,
+      "lean_computed_bound": 55,
+      "effects": {"has_heap_alloc": false, "has_throw": false, "has_indirect_call": false, "has_unbounded_recursion": false},
+      "policy": {"require_zero_alloc": true, "require_no_throw": true, "require_no_indirect_call": true, "require_no_unbounded_recursion": true},
+      "payload": {"kind": "overshoot_affine", "i0": 0, "n": 100, "stride": 4, "step_cost": 2, "bitwidth": 64, "is_signed": false, "early_break_possible": true, "break_potential": -3, "break_exit_cost": 5, "claimed_bound": 55}
+    },
+    {
+      "id": "GV-11-deg2-triangular-exact-cc2a",
+      "category": "degree2_triangular",
+      "description": "CC2a: Degree-2 triangular nested loop n=16 exact cost 120 (half of 256)",
+      "lean_accept": true,
+      "lean_computed_bound": 120,
+      "effects": {"has_heap_alloc": false, "has_throw": false, "has_indirect_call": false, "has_unbounded_recursion": false},
+      "policy": {"require_zero_alloc": true, "require_no_throw": true, "require_no_indirect_call": true, "require_no_unbounded_recursion": true},
+      "payload": {"kind": "degree2_triangular", "n": 16, "step_cost": 1, "scale": 2, "claimed_bound": 120}
+    },
+    {
+      "id": "GV-12-deg2-wrong-scale-reject",
+      "category": "degree2_triangular",
+      "description": "Degree-2 triangular certificate with wrong scale=1 rejected",
+      "lean_accept": false,
+      "lean_computed_bound": 120,
+      "effects": {"has_heap_alloc": false, "has_throw": false, "has_indirect_call": false, "has_unbounded_recursion": false},
+      "policy": {"require_zero_alloc": true, "require_no_throw": true, "require_no_indirect_call": true, "require_no_unbounded_recursion": true},
+      "payload": {"kind": "degree2_triangular", "n": 16, "step_cost": 1, "scale": 1, "claimed_bound": 120}
+    },
+    {
+      "id": "GV-13-twophase-lex-ok-cc2b",
+      "category": "two_phase",
+      "description": "CC2b: 2-phase ascend/descend loop x0=0, N=10, flipCost=1 exact bound 21",
+      "lean_accept": true,
+      "lean_computed_bound": 21,
+      "effects": {"has_heap_alloc": false, "has_throw": false, "has_indirect_call": false, "has_unbounded_recursion": false},
+      "policy": {"require_zero_alloc": true, "require_no_throw": true, "require_no_indirect_call": true, "require_no_unbounded_recursion": true},
+      "payload": {"kind": "two_phase", "x0": 0, "limit_n": 10, "step_cost0": 1, "step_cost1": 1, "flip_cost": 1, "phi0_at_flip": 11, "phi1_at_flip": 10, "reverse_flip_allowed": false, "phi1_at_rev_flip": 0, "phi0_at_rev_flip": 0, "claimed_bound": 21}
+    },
+    {
+      "id": "GV-14-twophase-oscillation-bug2",
+      "category": "two_phase",
+      "description": "BUG2/ATK-03: Cyclic 2-phase oscillation missing cross-phase drop rejected",
+      "lean_accept": false,
+      "lean_computed_bound": 20,
+      "effects": {"has_heap_alloc": false, "has_throw": false, "has_indirect_call": false, "has_unbounded_recursion": false},
+      "policy": {"require_zero_alloc": true, "require_no_throw": true, "require_no_indirect_call": true, "require_no_unbounded_recursion": true},
+      "payload": {"kind": "two_phase", "x0": 0, "limit_n": 10, "step_cost0": 1, "step_cost1": 1, "flip_cost": 0, "phi0_at_flip": 1, "phi1_at_flip": 9, "reverse_flip_allowed": true, "phi1_at_rev_flip": 1, "phi0_at_rev_flip": 9, "claimed_bound": 20}
+    },
+    {
+      "id": "GV-15-halving-log2-ok-cc3",
+      "category": "halving_log",
+      "description": "CC3: Pure-integer halving loop v0=1024, d=2 exact bound 11",
+      "lean_accept": true,
+      "lean_computed_bound": 11,
+      "effects": {"has_heap_alloc": false, "has_throw": false, "has_indirect_call": false, "has_unbounded_recursion": false},
+      "policy": {"require_zero_alloc": true, "require_no_throw": true, "require_no_indirect_call": true, "require_no_unbounded_recursion": true},
+      "payload": {"kind": "halving_log", "v0": 1024, "divisor": 2, "step_cost": 1, "guard_min": 1, "is_signed_shift": false, "initial_signed_val": 1024, "claimed_bound": 11}
+    },
+    {
+      "id": "GV-16-halving-zero-guard-bug3",
+      "category": "halving_log",
+      "description": "BUG3/ATK-04a: Halving loop without v>=1 guard (guardMin=0) rejected",
+      "lean_accept": false,
+      "lean_computed_bound": 5,
+      "effects": {"has_heap_alloc": false, "has_throw": false, "has_indirect_call": false, "has_unbounded_recursion": false},
+      "policy": {"require_zero_alloc": true, "require_no_throw": true, "require_no_indirect_call": true, "require_no_unbounded_recursion": true},
+      "payload": {"kind": "halving_log", "v0": 16, "divisor": 2, "step_cost": 1, "guard_min": 0, "is_signed_shift": false, "initial_signed_val": 16, "claimed_bound": 5}
+    },
+    {
+      "id": "GV-17-halving-signed-neg1-bug3",
+      "category": "halving_log",
+      "description": "BUG3/ATK-04b: Signed arithmetic right-shift on -1 rejected",
+      "lean_accept": false,
+      "lean_computed_bound": 1,
+      "effects": {"has_heap_alloc": false, "has_throw": false, "has_indirect_call": false, "has_unbounded_recursion": false},
+      "policy": {"require_zero_alloc": true, "require_no_throw": true, "require_no_indirect_call": true, "require_no_unbounded_recursion": true},
+      "payload": {"kind": "halving_log", "v0": 1, "divisor": 2, "step_cost": 1, "guard_min": 1, "is_signed_shift": true, "initial_signed_val": -1, "claimed_bound": 1}
+    },
+    {
+      "id": "GV-18-corefi-diamond-dag-ok-cc5",
+      "category": "corefi_pipeline",
+      "description": "CC5: CoreFi 4-node diamond drop-on-full DAG exact critical-path WCET 52",
+      "lean_accept": true,
+      "lean_computed_bound": 52,
+      "effects": {"has_heap_alloc": false, "has_throw": false, "has_indirect_call": false, "has_unbounded_recursion": false},
+      "policy": {"require_zero_alloc": true, "require_no_throw": true, "require_no_indirect_call": true, "require_no_unbounded_recursion": true},
+      "payload": {"kind": "corefi_pipeline", "num_nodes": 4, "node_wcets": [10, 25, 15, 12], "channels": [{"src": 0, "dst": 1, "capacity": 8, "send_cost": 2}, {"src": 0, "dst": 2, "capacity": 8, "send_cost": 2}, {"src": 1, "dst": 3, "capacity": 8, "send_cost": 3}, {"src": 2, "dst": 3, "capacity": 8, "send_cost": 3}], "ranks": [0, 1, 1, 2], "latencies": [10, 37, 27, 52], "claimed_bound": 52}
+    },
+    {
+      "id": "GV-19-corefi-cyclic-bug5",
+      "category": "corefi_pipeline",
+      "description": "BUG5/ATK-07: Cyclic 2-node CoreFi channel graph rejected",
+      "lean_accept": false,
+      "lean_computed_bound": 21,
+      "effects": {"has_heap_alloc": false, "has_throw": false, "has_indirect_call": false, "has_unbounded_recursion": false},
+      "policy": {"require_zero_alloc": true, "require_no_throw": true, "require_no_indirect_call": true, "require_no_unbounded_recursion": true},
+      "payload": {"kind": "corefi_pipeline", "num_nodes": 2, "node_wcets": [10, 10], "channels": [{"src": 0, "dst": 1, "capacity": 4, "send_cost": 1}, {"src": 1, "dst": 0, "capacity": 4, "send_cost": 1}], "ranks": [0, 1], "latencies": [10, 21], "claimed_bound": 21}
+    },
+    {
+      "id": "GV-20-effect-purity-heap-alloc-atk08",
+      "category": "overshoot_affine",
+      "description": "ATK-08: Valid loop with hidden heap allocation rejected under zero_alloc policy",
+      "lean_accept": false,
+      "lean_computed_bound": 10,
+      "effects": {"has_heap_alloc": true, "has_throw": false, "has_indirect_call": false, "has_unbounded_recursion": false},
+      "policy": {"require_zero_alloc": true, "require_no_throw": true, "require_no_indirect_call": true, "require_no_unbounded_recursion": true},
+      "payload": {"kind": "overshoot_affine", "i0": 0, "n": 10, "stride": 1, "step_cost": 1, "bitwidth": 64, "is_signed": false, "early_break_possible": false, "break_potential": 0, "break_exit_cost": 0, "claimed_bound": 10}
+    }
+  ]
+}

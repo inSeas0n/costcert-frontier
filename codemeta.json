@@ -1,0 +1,36 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "CostCert: Proof-Carrying WCET, Overshoot-Safe Farkas/Degree-2/2-Phase/Halving Cost Bounds & CoreFi Real-Time Pipeline Certifier",
+  "version": "1.0.0",
+  "datePublished": "2026-12-16",
+  "description": "Proof-carrying WCET and real-time pipeline certifier unifying overshoot-safe scaled affine Farkas potentials, degree-2 bilinear and 2-phase lexicographic potentials, pure-integer multiplicative-halving logarithmic certificates, BitVec NO_WRAP bridges, CFGKAT early-exit absorption, CoreFi drop-on-full DAG WCET, incremental DRed re-certification, Pure-Init Lean 4.37.0 proof tower, Z3 synthesizer, C++20/AVX-512F 128-bit overflow-checked DLL, drop-in C/Python shims, and MCP adapter.",
+  "license": "https://spdx.org/licenses/MIT",
+  "codeRepository": "https://github.com/inSeas0n/costcert-frontier",
+  "url": "https://jordanendres.com",
+  "programmingLanguage": [
+    "Lean 4",
+    "C++20",
+    "Python"
+  ],
+  "keywords": [
+    "WCET",
+    "cost analysis",
+    "Farkas lemma",
+    "logarithmic potential",
+    "CoreFi",
+    "Lean 4",
+    "Z3",
+    "AVX-512",
+    "formal verification"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0007-1081-324X",
+      "givenName": "Jordan D.",
+      "familyName": "Endres",
+      "email": "jdendres93@gmail.com"
+    }
+  ]
+}

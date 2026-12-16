@@ -1,0 +1,38 @@
+{
+  "title": "CostCert: Proof-Carrying WCET, Overshoot-Safe Farkas/Degree-2/2-Phase/Halving Cost Bounds & CoreFi Real-Time Pipeline Certifier",
+  "version": "1.0.0",
+  "publication_date": "2026-12-16",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "description": "CostCert unifies tropical (max,+) cost logic, overshoot-safe scaled affine Farkas potentials, degree-2 lifted bilinear triangular potentials, 2-phase lexicographic potentials, pure-integer multiplicative-halving logarithmic certificates, fixed-width BitVec NO_WRAP bridges, CFGKAT early-exit absorption, CoreFi acyclic drop-on-full pipeline WCET, incremental DRed call-graph re-certification, and real-time effect purity under a 5-module Pure-Init Lean 4.37.0 proof tower verified 4-way bit-for-bit against a zero-dependency C++20/AVX-512F 128-bit overflow-checked DLL, Pure-Python mirror, and live instrumented execution. Independent research by Jordan D. Endres; not affiliated with or endorsed by Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio.",
+  "keywords": [
+    "WCET",
+    "cost analysis",
+    "Farkas lemma",
+    "logarithmic potential",
+    "CoreFi",
+    "Lean 4",
+    "Z3",
+    "AVX-512",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/inSeas0n/costcert-frontier",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}

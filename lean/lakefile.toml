@@ -1,0 +1,31 @@
+name = "costcert"
+version = "1.0.0"
+defaultTargets = [
+  "TropicalCostMonoid",
+  "FarkasIntegerChecker",
+  "HalvingAndBitwidthNoWrap",
+  "CoreFiPipelineAndEffects",
+  "CertificateCheckerAndSoundness",
+]
+
+moreLeanArgs = [
+  "-DwarningAsError=true",
+  "-Dwarn.sorry=true",
+  "-Dlinter.unusedSimpArgs=true",
+  "-Dlinter.unusedVariables=true",
+]
+
+[[lean_lib]]
+name = "TropicalCostMonoid"
+
+[[lean_lib]]
+name = "FarkasIntegerChecker"
+
+[[lean_lib]]
+name = "HalvingAndBitwidthNoWrap"
+
+[[lean_lib]]
+name = "CoreFiPipelineAndEffects"
+
+[[lean_lib]]
+name = "CertificateCheckerAndSoundness"

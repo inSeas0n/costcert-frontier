@@ -1,0 +1,627 @@
+{
+  "schema": "costcert.phase1_report.v1",
+  "version": "1.0.0",
+  "generated_utc": "2026-12-16T15:20:37Z",
+  "environment": {
+    "python_version": "3.14.10",
+    "platform": "Windows-11-10.0.29716-SP0",
+    "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+    "cuda_visible_devices": "-1",
+    "ollama_vram_check": {
+      "ollama_reachable": true,
+      "loaded_models": 1,
+      "size_vram_bytes": 0,
+      "zero_vram_ok": true
+    },
+    "zero_gpu_ok": true
+  },
+  "all_passed": true,
+  "cohort_a": {
+    "cohort": "A",
+    "all_passed": true,
+    "golden_vectors_4way": {
+      "all_passed": true,
+      "vector_count": 20,
+      "accepted_count": 8,
+      "rejected_count": 12,
+      "mismatch_count": 0,
+      "sha256_parity": {
+        "matched": true,
+        "lean_sha256": "5a98bba4217fa921adc210083827d56b372e95343798b409e358619ec6e8c294",
+        "python_sha256": "5a98bba4217fa921adc210083827d56b372e95343798b409e358619ec6e8c294",
+        "native_sha256": "5a98bba4217fa921adc210083827d56b372e95343798b409e358619ec6e8c294",
+        "byte_length": 14600
+      },
+      "native_abi_version": 100,
+      "native_avx512f": true
+    },
+    "canonical_kernels": {
+      "total": 24,
+      "certified": 24,
+      "sound_live": 24,
+      "coverage_pct": 100.0,
+      "linear_only_baseline_count": 8,
+      "linear_only_baseline_pct": 33.33,
+      "extended_coverage_gain_count": 16,
+      "tightness_min": 0.969697,
+      "tightness_mean": 0.998096,
+      "tightness_max": 1.0,
+      "kernels": [
+        {
+          "name": "tacle_fir2dim_1d",
+          "suite": "TACLeBench",
+          "proof_class": "linear_affine",
+          "linear_baseline_coverable": true,
+          "accepted": true,
+          "certified_bound": 64,
+          "observed_cost": 64,
+          "early_exit_observed_cost": null,
+          "tightness_ratio": 1.0,
+          "sound": true,
+          "sha256": "140a23e09c6677430e216534f0b00811c2a87144f771c7643178516f97a6cf40"
+        },
+        {
+          "name": "tacle_iir_biquad",
+          "suite": "TACLeBench",
+          "proof_class": "linear_affine",
+          "linear_baseline_coverable": true,
+          "accepted": true,
+          "certified_bound": 64,
+          "observed_cost": 64,
+          "early_exit_observed_cost": null,
+          "tightness_ratio": 1.0,
+          "sound": true,
+          "sha256": "8ed5c35c51f9e4e75a034b5fd7d3089f51c1b2d1cdebe2009ba3bae9edf7fa8b"
+        },
+        {
+          "name": "tacle_crc32_table",
+          "suite": "TACLeBench",
+          "proof_class": "linear_affine",
+          "linear_baseline_coverable": true,
+          "accepted": true,
+          "certified_bound": 256,
+          "observed_cost": 256,
+          "early_exit_observed_cost": null,
+          "tightness_ratio": 1.0,
+          "sound": true,
+          "sha256": "df0b79d01006ae5cab6ba4b611e648c0543ad45df67db6e042ca1f7cd69af077"
+        },
+        {
+          "name": "tacle_adpcm_enc",
+          "suite": "TACLeBench",
+          "proof_class": "linear_affine",
+          "linear_baseline_coverable": true,
+          "accepted": true,
+          "certified_bound": 96,
+          "observed_cost": 96,
+          "early_exit_observed_cost": null,
+          "tightness_ratio": 1.0,
+          "sound": true,
+          "sha256": "ea74b1dbc885ccf62a0d1496d6ac314b5b3533f01243fcf858b2b809ed75f079"
+        },
+        {
+          "name": "cmsis_arm_dot_prod_q31",
+          "suite": "CMSIS-DSP",
+          "proof_class": "linear_affine",
+          "linear_baseline_coverable": true,
+          "accepted": true,
+          "certified_bound": 128,
+          "observed_cost": 128,
+          "early_exit_observed_cost": null,
+          "tightness_ratio": 1.0,
+          "sound": true,
+          "sha256": "1a9d2bd76a58c2279f952ed38f398da16fa71a7e076d5ade936c560874e68c4b"
+        },
+        {
+          "name": "cmsis_arm_scale_q15",
+          "suite": "CMSIS-DSP",
+          "proof_class": "linear_affine",
+          "linear_baseline_coverable": true,
+          "accepted": true,
+          "certified_bound": 96,
+          "observed_cost": 96,
+          "early_exit_observed_cost": null,
+          "tightness_ratio": 1.0,
+          "sound": true,
+          "sha256": "a6b15a6f36114e6c79d4bb393cbf5e3ed5b1fc5ad84c40996433f8cce742abd9"
+        },
+        {
+          "name": "cmsis_arm_add_f32",
+          "suite": "CMSIS-DSP",
+          "proof_class": "linear_affine",
+          "linear_baseline_coverable": true,
+          "accepted": true,
+          "certified_bound": 80,
+          "observed_cost": 80,
+          "early_exit_observed_cost": null,
+          "tightness_ratio": 1.0,
+          "sound": true,
+          "sha256": "0fbc7a37f6239a56bdbc6af1de316a394e510bbf7a22e98029524b6b404e0653"
+        },
+        {
+          "name": "cmsis_arm_rms_q31",
+          "suite": "CMSIS-DSP",
+          "proof_class": "linear_affine",
+          "linear_baseline_coverable": true,
+          "accepted": true,
+          "certified_bound": 64,
+          "observed_cost": 64,
+          "early_exit_observed_cost": null,
+          "tightness_ratio": 1.0,
+          "sound": true,
+          "sha256": "140a23e09c6677430e216534f0b00811c2a87144f771c7643178516f97a6cf40"
+        },
+        {
+          "name": "cmsis_arm_dot_unroll4_tail",
+          "suite": "CMSIS-DSP",
+          "proof_class": "overshoot_affine_cc1",
+          "linear_baseline_coverable": false,
+          "accepted": true,
+          "certified_bound": 17,
+          "observed_cost": 17,
+          "early_exit_observed_cost": null,
+          "tightness_ratio": 1.0,
+          "sound": true,
+          "sha256": "4faf5a8aa949ae09d06add6f57a012ec8e73971e47bf7b1cf1e07196e12a8183"
+        },
+        {
+          "name": "cmsis_arm_fir_decimate_stride3",
+          "suite": "CMSIS-DSP",
+          "proof_class": "overshoot_affine_cc1",
+          "linear_baseline_coverable": false,
+          "accepted": true,
+          "certified_bound": 34,
+          "observed_cost": 34,
+          "early_exit_observed_cost": null,
+          "tightness_ratio": 1.0,
+          "sound": true,
+          "sha256": "5dbba5c6e1fbee9b908982e5cdcd5a1adc812995811cae992ea2b9c95b7c32a1"
+        },
+        {
+          "name": "tacle_fft_radix2_butterfly",
+          "suite": "TACLeBench",
+          "proof_class": "overshoot_affine_cc1",
+          "linear_baseline_coverable": false,
+          "accepted": true,
+          "certified_bound": 32,
+          "observed_cost": 32,
+          "early_exit_observed_cost": null,
+          "tightness_ratio": 1.0,
+          "sound": true,
+          "sha256": "91575b3d0e90edb8c450490c62dc0362bb5187823091c6c1c47d2dc9eeb4df07"
+        },
+        {
+          "name": "tacle_sha_chunk_stride7",
+          "suite": "TACLeBench",
+          "proof_class": "overshoot_affine_cc1",
+          "linear_baseline_coverable": false,
+          "accepted": true,
+          "certified_bound": 28,
+          "observed_cost": 28,
+          "early_exit_observed_cost": null,
+          "tightness_ratio": 1.0,
+          "sound": true,
+          "sha256": "058025971acf17f47300537ff633c4ce669fdf11b276f3a8f22700c421b6f38b"
+        },
+        {
+          "name": "tacle_cholesky_lower_tri",
+          "suite": "TACLeBench",
+          "proof_class": "degree2_triangular_cc2a",
+          "linear_baseline_coverable": false,
+          "accepted": true,
+          "certified_bound": 120,
+          "observed_cost": 120,
+          "early_exit_observed_cost": null,
+          "tightness_ratio": 1.0,
+          "sound": true,
+          "sha256": "8546439dd2a37de9b88cfa0ac635b7011040b12cb64cba62d1f31097aaeb6987"
+        },
+        {
+          "name": "tacle_bubblesort_tri",
+          "suite": "TACLeBench",
+          "proof_class": "degree2_triangular_cc2a",
+          "linear_baseline_coverable": false,
+          "accepted": true,
+          "certified_bound": 276,
+          "observed_cost": 276,
+          "early_exit_observed_cost": null,
+          "tightness_ratio": 1.0,
+          "sound": true,
+          "sha256": "6f7fd765f73f6ad30fb70f3926e7beb1ddf82c5a8a04274ec669f4d82bec4499"
+        },
+        {
+          "name": "cmsis_arm_mat_cov_tri",
+          "suite": "CMSIS-DSP",
+          "proof_class": "degree2_triangular_cc2a",
+          "linear_baseline_coverable": false,
+          "accepted": true,
+          "certified_bound": 66,
+          "observed_cost": 66,
+          "early_exit_observed_cost": null,
+          "tightness_ratio": 1.0,
+          "sound": true,
+          "sha256": "3cbc399953294ede426b2b33b35ec6bc2eb82465f32e5122dd1386e9ce677b48"
+        },
+        {
+          "name": "termcomp_tri_pair_scan",
+          "suite": "TermComp",
+          "proof_class": "degree2_triangular_cc2a",
+          "linear_baseline_coverable": false,
+          "accepted": true,
+          "certified_bound": 190,
+          "observed_cost": 190,
+          "early_exit_observed_cost": null,
+          "tightness_ratio": 1.0,
+          "sound": true,
+          "sha256": "7a15d01fe38da086b00e47d4b87910814148fc4d8b99ec406f589d68504699cc"
+        },
+        {
+          "name": "termcomp_two_phase_ramp",
+          "suite": "TermComp",
+          "proof_class": "two_phase_cc2b",
+          "linear_baseline_coverable": false,
+          "accepted": true,
+          "certified_bound": 65,
+          "observed_cost": 65,
+          "early_exit_observed_cost": null,
+          "tightness_ratio": 1.0,
+          "sound": true,
+          "sha256": "def31d482b88ff38cb793b72cc378e4acd9839764b6b8b72868bee77520d0e6f"
+        },
+        {
+          "name": "tacle_pid_slew_drain",
+          "suite": "TACLeBench",
+          "proof_class": "two_phase_cc2b",
+          "linear_baseline_coverable": false,
+          "accepted": true,
+          "certified_bound": 97,
+          "observed_cost": 97,
+          "early_exit_observed_cost": null,
+          "tightness_ratio": 1.0,
+          "sound": true,
+          "sha256": "ac858c947c65b5ff74d6c038b251631ca5293a32124514780fa5ffb7f34bf6a6"
+        },
+        {
+          "name": "cmsis_dma_fill_drain",
+          "suite": "CMSIS-DSP",
+          "proof_class": "two_phase_cc2b",
+          "linear_baseline_coverable": false,
+          "accepted": true,
+          "certified_bound": 129,
+          "observed_cost": 129,
+          "early_exit_observed_cost": null,
+          "tightness_ratio": 1.0,
+          "sound": true,
+          "sha256": "311b42d197aa82693e8c0cd9007ef467052a29d01bf1a69d39b6e7d09c1351cf"
+        },
+        {
+          "name": "tacle_bsearch_halving",
+          "suite": "TACLeBench",
+          "proof_class": "halving_log_cc3",
+          "linear_baseline_coverable": false,
+          "accepted": true,
+          "certified_bound": 22,
+          "observed_cost": 22,
+          "early_exit_observed_cost": null,
+          "tightness_ratio": 1.0,
+          "sound": true,
+          "sha256": "8e376eb61fc4e997b0b6fb511df240c2d3238f123da009cea91a7013a139ba9a"
+        },
+        {
+          "name": "cmsis_arm_sqrt_q31_bisect",
+          "suite": "CMSIS-DSP",
+          "proof_class": "halving_log_cc3",
+          "linear_baseline_coverable": false,
+          "accepted": true,
+          "certified_bound": 18,
+          "observed_cost": 18,
+          "early_exit_observed_cost": null,
+          "tightness_ratio": 1.0,
+          "sound": true,
+          "sha256": "1550a452d14466d159c3db51b612c17b211353eddc80ed6339ae3a4860548f40"
+        },
+        {
+          "name": "termcomp_div3_log_shrink",
+          "suite": "TermComp",
+          "proof_class": "halving_log_cc3",
+          "linear_baseline_coverable": false,
+          "accepted": true,
+          "certified_bound": 14,
+          "observed_cost": 14,
+          "early_exit_observed_cost": null,
+          "tightness_ratio": 1.0,
+          "sound": true,
+          "sha256": "9bc9c01c07aefa19122d1e1ea66310e23c7cf3eed00544bcf0227a0accd03382"
+        },
+        {
+          "name": "tacle_linear_search_break",
+          "suite": "TACLeBench",
+          "proof_class": "cfgkat_early_exit_cc4b",
+          "linear_baseline_coverable": false,
+          "accepted": true,
+          "certified_bound": 65,
+          "observed_cost": 64,
+          "early_exit_observed_cost": 13,
+          "tightness_ratio": 0.984615,
+          "sound": true,
+          "sha256": "8263fac22d91e2fc0615b8bbee865cb37a154a706739c09a24ca20c0e75336ad"
+        },
+        {
+          "name": "cmsis_threshold_early_ret",
+          "suite": "CMSIS-DSP",
+          "proof_class": "cfgkat_early_exit_cc4b",
+          "linear_baseline_coverable": false,
+          "accepted": true,
+          "certified_bound": 33,
+          "observed_cost": 32,
+          "early_exit_observed_cost": 8,
+          "tightness_ratio": 0.969697,
+          "sound": true,
+          "sha256": "7cac50387b055e2893e2d886e4566f546bdb41ffdfe0a0b5566a850460a23422"
+        }
+      ]
+    }
+  },
+  "cohort_b": {
+    "cohort": "B",
+    "all_passed": true,
+    "channel1_audit": {
+      "read_only_host_writes": 0,
+      "all_passed": true,
+      "hotpath_count": 5,
+      "hotpaths": [
+        {
+          "name": "cortex_bm25_topk_merge",
+          "accepted": true,
+          "certified_bound": 64,
+          "budget_max_ops": 100,
+          "zero_alloc_verified": true,
+          "sha256": "9bbb27242fa6162c007dc479d70105a888440a19ac2e1d9630dcdf2ecfd3e7a1"
+        },
+        {
+          "name": "engram_whisper_ring_scan",
+          "accepted": true,
+          "certified_bound": 65,
+          "budget_max_ops": 100,
+          "zero_alloc_verified": true,
+          "sha256": "73f43752662ef3503dd2bfe08ca68443d0e3809c246056a0dcf8a97bfc04b515"
+        },
+        {
+          "name": "keymend_hotkey_bitmask_clz",
+          "accepted": true,
+          "certified_bound": 34,
+          "budget_max_ops": 64,
+          "zero_alloc_verified": true,
+          "sha256": "79403357bdea1bc3f83bd3e0e25a125df4bad9802073347645f576dd80e5e866"
+        },
+        {
+          "name": "hippo_rrf_pair_dedup_tri",
+          "accepted": true,
+          "certified_bound": 120,
+          "budget_max_ops": 200,
+          "zero_alloc_verified": true,
+          "sha256": "8546439dd2a37de9b88cfa0ac635b7011040b12cb64cba62d1f31097aaeb6987"
+        },
+        {
+          "name": "connectome_dred_phase_sweep",
+          "accepted": true,
+          "certified_bound": 65,
+          "budget_max_ops": 100,
+          "zero_alloc_verified": true,
+          "sha256": "def31d482b88ff38cb793b72cc378e4acd9839764b6b8b72868bee77520d0e6f"
+        }
+      ],
+      "corefi_dispatch_dag": {
+        "accepted": true,
+        "e2e_latency_bound": 224,
+        "stage_ranks": {
+          "keymend_ingest": 0,
+          "cortex_bm25_merge": 1,
+          "hippo_rrf_dedup": 2,
+          "engram_whisper_emit": 3
+        },
+        "stage_latencies": {
+          "keymend_ingest": 34,
+          "cortex_bm25_merge": 100,
+          "hippo_rrf_dedup": 156,
+          "engram_whisper_emit": 224
+        },
+        "sha256": "89a4270397a90cd00c3f2624046e604e98a33225583169f88a455f54fb6653b9"
+      }
+    },
+    "avx512_benchmark": {
+      "native_abi_version": 100,
+      "native_avx512f": true,
+      "rounds": 9,
+      "all_parity_matched": true,
+      "atk11_overflow_guarded": true,
+      "shapes": [
+        {
+          "shape": "tail_12x13",
+          "batch_size": 256,
+          "n_rows": 12,
+          "dim": 13,
+          "masked_tail_lanes": 5,
+          "parity_mismatches": 0,
+          "python_median_ms": 15.0861,
+          "native_avx512_median_ms": 0.0125,
+          "python_us_per_cert": 58.93,
+          "native_avx512_us_per_cert": 0.049,
+          "native_certs_per_sec": 20414669,
+          "speedup_x": 1203.04
+        },
+        {
+          "shape": "tail_32x20",
+          "batch_size": 256,
+          "n_rows": 32,
+          "dim": 20,
+          "masked_tail_lanes": 4,
+          "parity_mismatches": 0,
+          "python_median_ms": 52.4118,
+          "native_avx512_median_ms": 0.053,
+          "python_us_per_cert": 204.734,
+          "native_avx512_us_per_cert": 0.207,
+          "native_certs_per_sec": 4831556,
+          "speedup_x": 989.18
+        },
+        {
+          "shape": "wide_64x64",
+          "batch_size": 128,
+          "n_rows": 64,
+          "dim": 64,
+          "masked_tail_lanes": 0,
+          "parity_mismatches": 0,
+          "python_median_ms": 144.8786,
+          "native_avx512_median_ms": 0.1019,
+          "python_us_per_cert": 1131.864,
+          "native_avx512_us_per_cert": 0.796,
+          "native_certs_per_sec": 1255640,
+          "speedup_x": 1421.21
+        }
+      ]
+    }
+  },
+  "cohort_c": {
+    "cohort": "C",
+    "all_passed": true,
+    "dred_scaling": {
+      "graph_32": {
+        "num_functions": 32,
+        "initial_certified": 32,
+        "dirty_seeds": [
+          "fn_007"
+        ],
+        "retracted_count": 4,
+        "re_certified_count": 4,
+        "preserved_count": 28,
+        "preserved_pct": 87.5,
+        "full_cert_ms": 445.575,
+        "oracle_full_ms": 472.452,
+        "dred_update_ms": 56.143,
+        "dred_speedup_x": 8.42,
+        "stale_cert_count": 0,
+        "passed": true
+      },
+      "graph_64": {
+        "num_functions": 64,
+        "initial_certified": 64,
+        "dirty_seeds": [
+          "fn_015"
+        ],
+        "retracted_count": 5,
+        "re_certified_count": 5,
+        "preserved_count": 59,
+        "preserved_pct": 92.19,
+        "full_cert_ms": 645.893,
+        "oracle_full_ms": 467.803,
+        "dred_update_ms": 37.273,
+        "dred_speedup_x": 12.55,
+        "stale_cert_count": 0,
+        "passed": true
+      }
+    },
+    "redteam_matrix": {
+      "total_attacks": 12,
+      "blocked_count": 12,
+      "all_blocked": true,
+      "attacks": [
+        {
+          "attack_id": "ATK-01",
+          "title": "Negative Farkas multiplier (BUG1a)",
+          "shim_blocked": true,
+          "mcp_blocked": true,
+          "blocked": true,
+          "detail": "lam=-1 rejected"
+        },
+        {
+          "attack_id": "ATK-02",
+          "title": "Naive unpadded stride-overshoot floor bound (BUG1b)",
+          "shim_blocked": true,
+          "mcp_blocked": true,
+          "blocked": true,
+          "detail": "claimed=2 < exact=3"
+        },
+        {
+          "attack_id": "ATK-03",
+          "title": "Cyclic 2-phase oscillation (BUG2)",
+          "shim_blocked": true,
+          "mcp_blocked": true,
+          "blocked": true,
+          "detail": "cross-phase monotonicity enforced"
+        },
+        {
+          "attack_id": "ATK-04",
+          "title": "Signed (-1)>>1 and zero fixed-point halving (BUG3)",
+          "shim_blocked": true,
+          "mcp_blocked": true,
+          "blocked": true,
+          "detail": "v>=1 & unsigned guard"
+        },
+        {
+          "attack_id": "ATK-05",
+          "title": "uint32 wraparound infinite loop (BUG4)",
+          "shim_blocked": true,
+          "mcp_blocked": true,
+          "blocked": true,
+          "detail": "BitVec(32) NO_WRAP violated"
+        },
+        {
+          "attack_id": "ATK-06",
+          "title": "Signed INT32_MAX+1 overflow UB",
+          "shim_blocked": true,
+          "mcp_blocked": true,
+          "blocked": true,
+          "detail": "signed NO_WRAP violated"
+        },
+        {
+          "attack_id": "ATK-07",
+          "title": "CoreFi cyclic channel graph deadlock (BUG5)",
+          "shim_blocked": true,
+          "mcp_blocked": true,
+          "blocked": true,
+          "detail": "DAG rank order enforced"
+        },
+        {
+          "attack_id": "ATK-08",
+          "title": "Hidden heap alloc (malloc/list.append) or throw",
+          "shim_blocked": true,
+          "mcp_blocked": true,
+          "blocked": true,
+          "detail": "Effect purity blocked C & Python"
+        },
+        {
+          "attack_id": "ATK-09",
+          "title": "Indirect function pointer & mutual recursion SCC",
+          "shim_blocked": true,
+          "mcp_blocked": true,
+          "blocked": true,
+          "detail": "Indirect call + Tarjan SCC blocked"
+        },
+        {
+          "attack_id": "ATK-10",
+          "title": "CFGKAT early break from negative potential",
+          "shim_blocked": true,
+          "mcp_blocked": true,
+          "blocked": true,
+          "detail": "break_potential < 0 rejected"
+        },
+        {
+          "attack_id": "ATK-11",
+          "title": "int64_t Farkas 2^62*4==0 mod 2^64 overflow forgery",
+          "shim_blocked": true,
+          "mcp_blocked": true,
+          "blocked": true,
+          "detail": "128-bit overflow fail-closed"
+        },
+        {
+          "attack_id": "ATK-12",
+          "title": "Tampered golden vectors, forged SHA-256, unknown key",
+          "shim_blocked": true,
+          "mcp_blocked": true,
+          "blocked": true,
+          "detail": "SHA-256 + strict schema"
+        }
+      ]
+    }
+  }
+}
