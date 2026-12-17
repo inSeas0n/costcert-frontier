@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import ctypes
+import os
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -47,8 +49,22 @@ _ERR_NAMES = {
 
 
 def build_native_dll(dll_path: Path = DEFAULT_DLL_PATH) -> Path:
-    """Compile `csrc/costcert_core.cpp` into `artifacts/build/costcert_core.dll` via MSVC AVX-512F."""
+    """Compile `csrc/costcert_core.cpp` into `artifacts/build/costcert_core.dll` (MSVC or g++)."""
     dll_path.parent.mkdir(parents=True, exist_ok=True)
+    if os.name != "nt":
+        compiler = shutil.which("g++") or shutil.which("clang++")
+        if not compiler:
+            raise RuntimeError("No C++20 compiler found (g++/clang++)")
+        proc = subprocess.run(
+            [compiler, "-O2", "-std=c++20", "-shared", "-fPIC", str(CSRC_PATH), "-o", str(dll_path)],
+            cwd=str(REPO_ROOT),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if proc.returncode != 0:
+            raise RuntimeError(f"POSIX C++20 build failed (rc={proc.returncode}): {proc.stdout}\n{proc.stderr}")
+        return dll_path
     vcvars = next((p for p in VCVARS64_CANDIDATES if p.exists()), None)
     if vcvars is None:
         raise RuntimeError("VS 2022 BuildTools vcvars64.bat not found")

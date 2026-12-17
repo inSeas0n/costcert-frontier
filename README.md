@@ -1,3 +1,15 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+    <img alt="costcert-frontier — Verified Results Overview" src="assets/hero-light.svg" width="100%">
+  </picture>
+</p>
+
+<!-- fleet:constellation:start -->
+> **[@inSeas0n Research Constellation](https://github.com/inSeas0n)** · [Pillar III · Formal & Tools](https://jordanendres.com/systems#math-abstract) · `Systems & Hardware Verifiers` · Related: [`weakmemcert-frontier`](https://github.com/inSeas0n/weakmemcert-frontier) · [`bpfcert-frontier`](https://github.com/inSeas0n/bpfcert-frontier) · [`safebarrier-av`](https://github.com/inSeas0n/safebarrier-av) · [`reltaylor-fp`](https://github.com/inSeas0n/reltaylor-fp) · [Agent Index](llms.txt) · [Full Catalog](https://github.com/inSeas0n/inSeas0n/blob/main/docs/CATALOG.md)
+<!-- fleet:constellation:end -->
+
 # CostCert v1.0.0
 
 **Proof-Carrying WCET, Overshoot-Safe Farkas/Degree-2/2-Phase/Halving Cost Bounds & CoreFi Real-Time Pipeline Certifier**
@@ -74,5 +86,6 @@ CLI / MCP JSON-RPC 2.0: `uv run costcert verify-golden` or `uv run costcert mcp-
 ## Licensing, Authorship & Non-Affiliation
 
 - **Author:** Jordan D. Endres, Independent Researcher ([jordanendres.com](https://jordanendres.com), ORCID [`0009-0007-1081-324X`](https://orcid.org/0009-0007-1081-324X), `jdendres93@gmail.com`).
+- **AI Assistance:** Built and formally verified with AI engineering assistance from **Gemini 4 Neon xHigh**; all Lean `4.37.0` theorems, Z3 symbolic checks, C++20/AVX-512F kernels, and tests were mechanically verified.
 - **Licensing:** Software source code is licensed under the **MIT License** ([`LICENSE`](LICENSE)). Lean formal proofs and golden verification vectors are dedicated under **CC0-1.0** ([`LICENSE-DATA-CC0`](LICENSE-DATA-CC0)).
 - **Non-Affiliation Disclaimer:** Independent research by Jordan D. Endres. Not affiliated with or endorsed by Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio.
