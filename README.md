@@ -10,6 +10,8 @@
 > **[@inSeas0n Research Constellation](https://github.com/inSeas0n)** · [Pillar III · Formal & Tools](https://jordanendres.com/systems#math-abstract) · `Systems & Hardware Verifiers` · Related: [`weakmemcert-frontier`](https://github.com/inSeas0n/weakmemcert-frontier) · [`bpfcert-frontier`](https://github.com/inSeas0n/bpfcert-frontier) · [`safebarrier-av`](https://github.com/inSeas0n/safebarrier-av) · [`reltaylor-fp`](https://github.com/inSeas0n/reltaylor-fp) · [Agent Index](llms.txt) · [Full Catalog](https://github.com/inSeas0n/inSeas0n/blob/main/docs/CATALOG.md)
 <!-- fleet:constellation:end -->
 
+> **Preprint (7 pp, CC-BY-4.0):** [Monograph & BibTeX](https://jordanendres.com/papers/costcert-frontier) · [Preprint PDF](https://jordanendres.com/papers/costcert-frontier.pdf) · TeX in [`paper/`](paper/main.tex)
+
 # CostCert v1.0.0
 
 **Proof-Carrying WCET, Overshoot-Safe Farkas/Degree-2/2-Phase/Halving Cost Bounds & CoreFi Real-Time Pipeline Certifier**

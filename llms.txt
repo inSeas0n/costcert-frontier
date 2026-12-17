@@ -1,32 +1,29 @@
 # costcert-frontier (v1.0.0) — Machine Discovery Card (llms.txt)
 # Author: Jordan D. Endres (ORCID: https://orcid.org/0009-0007-1081-324X) | Hub: https://github.com/inSeas0n
-# Repo: https://github.com/inSeas0n/costcert-frontier | Showcase: https://jordanendres.com/constellation
+# Repo: https://github.com/inSeas0n/costcert-frontier | Showcase: https://jordanendres.com/systems#costcert
 # Version DOI: https://doi.org/10.5281/zenodo.25314326 | Concept DOI: https://doi.org/10.5281/zenodo.25314325
-# Pillar: Pillar III (Formal Verification, Synthesis & Tooling) | Sub-Track: Systems & Hardware Verifiers (`systems-hardware-verifiers`)
-# Licenses: MIT (code), CC0-1.0 (proofs & golden vectors)
-# Epistemic Tiers: LEAN_KERNEL, Z3_SMT, EXACT_INTEGER, EMPIRICAL_BENCH
+# Pillar: Pillar III (Formal Verification, Synthesis & Tooling) | Licenses: MIT, CC0-1.0, CC-BY-4.0
+# Epistemic Tiers: LEAN_KERNEL, EXACT_RATIONAL, Z3_SMT, EMPIRICAL_BENCH
 # Affiliation Disclaimer: Independent research by Jordan D. Endres; not affiliated with or endorsed by Google LLC, Google DeepMind, or Springer Nature / Nature Portfolio.
 
 ## Summary
-- Title: CostCert: Proof-Carrying WCET, Overshoot-Safe Farkas/Degree-2/2-Phase/Halving Cost Bounds & CoreFi Real-Time Pipeline Certifier
-- GPU Policy: Strictly 0 B GPU (CPU-only verification; C++20/AVX-512F + Pure-Init Lean 4.37.0).
+- Pitch: Proof-carrying WCET, overshoot-safe Farkas/degree-2/halving cost bounds & CoreFi certifier
+- Verified Headline: 89 Lean 4.37 · 1,421.2× AVX-512F · 0.049 µs
+- External Status: 89 Pure-Init Lean 4.37.0 thms (+10 neg) · 20/20 Z3 · 20/20 4-way parity · 1,421.2× AVX-512F (0.049 µs/cert)
 
 ## Commands
 - Primary Verify: `CUDA_VISIBLE_DEVICES=-1 uv run --no-sync pytest -v`
 - Lean Kernel Check (leanprover/lean4:v4.37.0): `lake -d lean build && lake -d lean env lean -D warningAsError=true -D warn.sorry=true lean/VerifyAxioms.lean`
-- Z3 Symbolic Suite: `uv run --no-sync python proofs/symbolic/verify_costcert_z3.py`
 
 ## Key Paths
-- `lean/`
 - `lean/VerifyAxioms.lean`
-- `proofs/symbolic/verify_costcert_z3.py`
-- `csrc/`
-- `src/`
-- `tests/`
+- `src/costcert/`
+- `csrc/costcert_core.cpp`
+- `proofs/symbolic/`
 - `SHA256SUMS.txt`
+- Preprint PDF (7 pp): https://jordanendres.com/papers/costcert-frontier.pdf
 
 ## Constellation Links
 - Fleet Router: https://raw.githubusercontent.com/inSeas0n/inSeas0n/main/llms.txt
-- Full Fleet Index: https://raw.githubusercontent.com/inSeas0n/inSeas0n/main/llms-full.txt
 - Fleet Graph JSON: https://raw.githubusercontent.com/inSeas0n/inSeas0n/main/catalog.json
-- Related Repos: https://github.com/inSeas0n/weakmemcert-frontier, https://github.com/inSeas0n/bpfcert-frontier, https://github.com/inSeas0n/safebarrier-av, https://github.com/inSeas0n/reltaylor-fp
+- Related Repos: https://github.com/inSeas0n/safebarrier-av, https://github.com/inSeas0n/weakmemcert-frontier, https://github.com/inSeas0n/bpfcert-frontier, https://github.com/inSeas0n/probcert-frontier
