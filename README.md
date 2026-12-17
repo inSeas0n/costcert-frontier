@@ -18,6 +18,7 @@
 [![License: MIT + CC0](https://img.shields.io/badge/License-MIT%20%2B%20CC0--1.0-34A853)](LICENSE)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0007--1081--324X-A6CE39)](https://orcid.org/0009-0007-1081-324X)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25314326.svg)](https://doi.org/10.5281/zenodo.25314326)
 `CostCert` synthesizes and independently kernel-checks **pure-integer worst-case execution time (WCET)** and **real-time effect purity** certificates for C/C++, Python, and acyclic multi-stage `CoreFi` pipelines. Untrusted Z3 synthesis sits strictly outside the trusted computing base (TCB); every certificate is verified by a constructive, zero-axiom Lean `4.37.0` proof core mirrored bit-for-bit by a compiled zero-dependency C++20/AVX-512F 128-bit overflow-checked checker (`costcert_core.dll`) and a zero-TCB Pure-Python mirror.
 
 ## Key Formal Contributions (`CC1`–`CC5`, Closing `BUG1a`–`BUG5`)
