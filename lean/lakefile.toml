@@ -6,6 +6,7 @@ defaultTargets = [
   "HalvingAndBitwidthNoWrap",
   "CoreFiPipelineAndEffects",
   "CertificateCheckerAndSoundness",
+  "Challenge",
 ]
 
 moreLeanArgs = [
@@ -29,3 +30,6 @@ name = "CoreFiPipelineAndEffects"
 
 [[lean_lib]]
 name = "CertificateCheckerAndSoundness"
+
+[[lean_lib]]
+name = "Challenge"

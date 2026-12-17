@@ -1,0 +1,347 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "CostCert: Proof-Carrying WCET, Overshoot-Safe Farkas/Degree-2/2-Phase/Halving Cost Bounds & CoreFi Real-Time Pipeline Certifier"
+  description: >-
+    Pure Init-only Lean 4 (v4.37.0, 0 Mathlib) formalization proving all five CostCert core
+    theorem families (CC1-CC5, 28 audited headline theorems, 89 public theorems across 5 modules,
+    100 audited declarations including 11 constructive checker functions and 7 inhabitation
+    witnesses, 31 zero-axiom declarations): tropical (max, +) cost semiring, scaled potential
+    telescoping, and CFGKAT early-exit absorption (CC4b); exact pure-integer Farkas soundness,
+    overshoot-safe strided affine ceiling bounds (CC1, closing BUG1a/BUG1b), degree-2 lifted
+    bilinear triangular potentials (CC2a), and 2-phase lexicographic piecewise-affine potentials
+    with cross-phase monotonicity (CC2b, closing BUG2); pure-integer multiplicative-halving
+    logarithmic potentials without floats or Real.log (CC3, closing BUG3) and fixed-width
+    BitVec 32/64 unsigned and signed NO_WRAP bridges (CC4a, closing BUG4); CoreFi non-blocking
+    drop-on-full bounded ring-buffer DAG acyclicity/deadlock freedom, tropical critical-path
+    WCET, incremental DRed call-graph invalidation, and real-time effect purity (CC5, closing
+    BUG5); plus unified master certificate checker soundness and kernel-checked 20-vector golden
+    self-consistency. Restated and axiom-pinned in lean/Challenge.lean (28 audited theorems,
+    strictly <= {propext, Classical.choice, Quot.sound} with 6 zero-axiom and 4 propext-only,
+    0 sorryAx, 0 native_decide), independently replayed end-to-end across 5 kernels (Lean 4.37.0,
+    leanchecker-paranoid, nanoda_bin, con-leche, con-ron) and paired with 10 failing negative
+    controls (lean/neg/).
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT AND CC0-1.0"
+
+classification:
+  arxiv:
+    - "cs.LO"
+    - "cs.PL"
+    - "cs.OS"
+  msc2020:
+    - "68V15"
+    - "68N30"
+    - "68Q60"
+    - "90C10"
+
+sources:
+  - title: "CostCert: Proof-Carrying Pure-Integer WCET Certification via Overshoot-Safe Farkas, Degree-2 Bilinear, 2-Phase, Multiplicative-Halving Potentials, BitVec NO_WRAP, and CoreFi Pipelines"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://doi.org/10.5281/zenodo.25314326"
+    type: "article"
+    location: "Section 2 (Formal Theory: Pure-Init Lean 4.37.0 Proof Tower CC1-CC5 and Table 1 Formal Verification Inventory)"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+    note: "Concept DOI: https://doi.org/10.5281/zenodo.25314325; manuscript source at paper/main.tex."
+
+related_formalizations:
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with Patrick Hayden's Palomar minimal-import Challenge.lean,
+      formalization.yaml (v0.4), and comparator.json verification convention (arXiv:2611.21749);
+      mathematically independent proof-carrying WCET and real-time pipeline certification
+      development using Pure-Init Lean 4.37.0 with zero Mathlib.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon xHigh"
+      framework: "Antigravity"
+      tool_setup: "Pure-Init Lean 4.37.0 Lake build, #guard_msgs exact axiom pinning, 10/10 negative controls, 20/20 Z3 symbolic checks, and agy-verify 5-kernel replay"
+      cost:
+        hardware: "CPU-only Lean 4.37.0 verification (0 B GPU)"
+  notes: >-
+    Research direction, proof architecture, and verification gates were directed and reviewed by
+    Jordan D. Endres with AI assistance from Gemini 4 Neon xHigh; all Lean 4.37.0 theorems,
+    negative controls, Z3 symbolic checks, 4-way golden-vector parity suites, and independent
+    external kernel replays (leanchecker-paranoid, nanoda_bin, con-leche, con-ron) were
+    independently machine-checked. Independent research by Jordan D. Endres; not affiliated with,
+    endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet
+    Inc., or Springer Nature / Nature Portfolio.
+
+status:
+  scope: >-
+    Covers 8 positive Pure-Init Lean 4.37.0 files (5 core proof modules TropicalCostMonoid,
+    FarkasIntegerChecker, HalvingAndBitwidthNoWrap, CoreFiPipelineAndEffects, and
+    CertificateCheckerAndSoundness, plus Challenge.lean, VerifyAxioms.lean, and
+    EmitGoldenVectors.lean; 89 public theorems, 100 audited declarations including 31 zero-axiom
+    constructive definitions and witnesses, 0 sorry, 0 Mathlib) and 10 failing negative controls
+    (lean/neg/). The minimal-import Challenge.lean audits 28 headline theorems across all five
+    modules (6 zero-axiom, 4 propext-only, 18 in {propext, Classical.choice, Quot.sound};
+    0 sorryAx, 0 native_decide).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  lean_toolchain: "leanprover/lean4:v4.37.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "lake -d lean build && agy-verify publish-audit --repos costcert-frontier --paranoid --palomar-ready --check-ux --pretty"
+  main_results:
+    - declaration: "CostCert.tSeq_tJoin_distrib_left"
+      file: "lean/TropicalCostMonoid.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "CostCert.cfgkat_early_exit_absorption"
+      file: "lean/TropicalCostMonoid.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "CostCert.while_scaled_potential_sound"
+      file: "lean/TropicalCostMonoid.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "CostCert.scaled_bound_div_nat"
+      file: "lean/TropicalCostMonoid.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "CostCert.evalCmd_le_staticCmdBound"
+      file: "lean/TropicalCostMonoid.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "CostCert.farkas_integer_sound"
+      file: "lean/FarkasIntegerChecker.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "CostCert.farkas_rejects_negative_multiplier"
+      file: "lean/FarkasIntegerChecker.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "CostCert.overshoot_affine_exec_sound"
+      file: "lean/FarkasIntegerChecker.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "CostCert.overshoot_stride_bug1b_exact"
+      file: "lean/FarkasIntegerChecker.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "CostCert.triangular_exec_sound"
+      file: "lean/FarkasIntegerChecker.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "CostCert.twoPhase_flip_mono"
+      file: "lean/FarkasIntegerChecker.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "CostCert.twoPhase_exec_sound"
+      file: "lean/FarkasIntegerChecker.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "CostCert.checkCrossPhaseMono_rejects_bug2"
+      file: "lean/FarkasIntegerChecker.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "CostCert.halving_exec_sound"
+      file: "lean/HalvingAndBitwidthNoWrap.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "CostCert.signed_ashr32_neg_one_fixed_point"
+      file: "lean/HalvingAndBitwidthNoWrap.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "CostCert.signed_ashr64_neg_one_fixed_point"
+      file: "lean/HalvingAndBitwidthNoWrap.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "CostCert.bitvec32_unsigned_nowrap_add"
+      file: "lean/HalvingAndBitwidthNoWrap.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "CostCert.bitvec_signed_nowrap_add"
+      file: "lean/HalvingAndBitwidthNoWrap.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "CostCert.bitvec32_wraparound_bug4_witness"
+      file: "lean/HalvingAndBitwidthNoWrap.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "CostCert.bitvec_nowrap_strided_exec_sound"
+      file: "lean/HalvingAndBitwidthNoWrap.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "CostCert.ringBuf_pushDrop_preserves_cap"
+      file: "lean/CoreFiPipelineAndEffects.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "CostCert.corefi_dag_acyclic_deadlock_free"
+      file: "lean/CoreFiPipelineAndEffects.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "CostCert.corefi_critical_path_sound"
+      file: "lean/CoreFiPipelineAndEffects.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "CostCert.dred_invalidation_sound"
+      file: "lean/CoreFiPipelineAndEffects.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "CostCert.dred_clean_subtree_preserved"
+      file: "lean/CoreFiPipelineAndEffects.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "CostCert.effect_purity_compose"
+      file: "lean/CoreFiPipelineAndEffects.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "CostCert.master_checkCert_sound"
+      file: "lean/CertificateCheckerAndSoundness.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "CostCert.goldenVectors_self_consistent"
+      file: "lean/CertificateCheckerAndSoundness.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    All 28 audited headline theorems in lean/Challenge.lean are 100% Pure-Init Lean 4.37.0
+    (0 Mathlib, 0 sorryAx, 0 native_decide, 0 bv_decide, 0 grind), with 6 zero-axiom theorems,
+    4 propext-only theorems, and 18 theorems depending on {propext, Classical.choice, Quot.sound}
+    via standard Init tactics (omega, by_cases) in the untouched published v1.0.0 proof modules;
+    all 11 constructive decidable checker functions (checkCert, checkFarkasLe, checkNoWrap,
+    checkCoreFiCert, etc.) and all 7 inhabitation witnesses depend on literally 0 axioms. Z3 5.5.0
+    symbolic checks (20/20 in proofs/symbolic/verify_costcert_z3.py), C++20/AVX-512F native DLL
+    speedups, Cohort A-C empirical benchmarks (24/24 TACLeBench/CMSIS-DSP/TermComp kernels,
+    5/5 Channel-1 hot paths, 12/12 red-team attacks), and 4-way golden-vector parity in bench/
+    and artifacts/ are separately SHA-256 pinned and not claimed as Lean theorems.
+
+review:
+  status: "author-verified"
+  notes: >-
+    Verified end-to-end via Pure-Init Lean 4.37.0 Lake build (25 jobs, 0 sorry, warningAsError
+    and unusedSimpArgs/unusedVariables enabled), strict Challenge.lean #guard_msgs exact axiom
+    pinning (28/28 theorems <= {propext, Classical.choice, Quot.sound}), VerifyAxioms.lean
+    100-declaration audit (31 zero-axiom constructive declarations), isolated temp-file T2-HN1
+    axiom-pollution rejection check, 10/10 failing negative controls (lean/neg/), 20/20 Z3
+    symbolic checks, CPU-only pytest suite (0 B GPU), and agy-verify publish-audit --paranoid
+    --palomar-ready --check-ux passing all 5 kernels (lean-kernel-challenge, leanchecker-paranoid,
+    nanoda_bin, con-leche, con-ron).
+
+alignment:
+  namespace: "CostCert"
+  statements:
+    - source: "Paper Theorem 1 (Tropical (max, +) Cost Semiring, Scaled Potential & CFGKAT Early-Exit Absorption CC4b)"
+      lean: "CostCert.{tSeq_tJoin_distrib_left,cfgkat_early_exit_absorption,while_scaled_potential_sound,scaled_bound_div_nat,evalCmd_le_staticCmdBound}"
+      file: "lean/TropicalCostMonoid.lean"
+      status: "Proved"
+    - source: "Paper Theorem 2 (Exact Integer Farkas, Overshoot Strided Ceiling CC1, Degree-2 Triangular CC2a & 2-Phase CC2b)"
+      lean: "CostCert.{farkas_integer_sound,farkas_rejects_negative_multiplier,overshoot_affine_exec_sound,overshoot_stride_bug1b_exact,triangular_exec_sound,twoPhase_flip_mono,twoPhase_exec_sound,checkCrossPhaseMono_rejects_bug2}"
+      file: "lean/FarkasIntegerChecker.lean"
+      status: "Proved"
+    - source: "Paper Theorem 3 (Pure-Integer Multiplicative Halving CC3 & Fixed-Width BitVec 32/64 NO_WRAP Bridge CC4a)"
+      lean: "CostCert.{halving_exec_sound,signed_ashr32_neg_one_fixed_point,signed_ashr64_neg_one_fixed_point,bitvec32_unsigned_nowrap_add,bitvec_signed_nowrap_add,bitvec32_wraparound_bug4_witness,bitvec_nowrap_strided_exec_sound}"
+      file: "lean/HalvingAndBitwidthNoWrap.lean"
+      status: "Proved"
+    - source: "Paper Section 2.4 (CoreFi Drop-on-Full DAG Deadlock Freedom, Critical-Path WCET, DRed & Effect Purity CC5)"
+      lean: "CostCert.{ringBuf_pushDrop_preserves_cap,corefi_dag_acyclic_deadlock_free,corefi_critical_path_sound,dred_invalidation_sound,dred_clean_subtree_preserved,effect_purity_compose}"
+      file: "lean/CoreFiPipelineAndEffects.lean"
+      status: "Proved"
+    - source: "Paper Section 2.4 (Unified Master Certificate Checker Soundness & 20-Vector Kernel Self-Consistency)"
+      lean: "CostCert.{master_checkCert_sound,goldenVectors_self_consistent}"
+      file: "lean/CertificateCheckerAndSoundness.lean"
+      status: "Proved"
